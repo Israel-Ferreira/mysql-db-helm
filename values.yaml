@@ -1,0 +1,23 @@
+configMap:
+  name: database-dados
+  data:
+    MYSQL_DATABASE: "testdb"
+
+
+secret:
+  name: database-secrets
+  data:
+    mysql-user: "testdb"
+    mysql-password: "@1234567"
+    mysql-root-password: "root123"
+
+
+image: 8.0.43-debian
+
+database:
+  port: 3306
+  numReplicas: 2
+  selector: mysql
+  storageSize: 8Gi
+
+
